@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+	/* Reduce base font-size to scale all Tailwind text utilities down */
+	font-size:12px;
+}
