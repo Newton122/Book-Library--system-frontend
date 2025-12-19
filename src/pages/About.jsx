@@ -337,7 +337,7 @@ export default function About() {
                     <span className="text-gray-700">Custom catalog import</span>
                   </div>
                 </div>
-                <a href="mailto:schools@bookverse.com" className="mt-6 inline-flex items-center gap-2 bg-blue-900 text-white px-6 py-3 rounded-lg font-serif font-semibold hover:bg-blue-800 transition">
+                <a href="mailto:brightonmatic4@gmail.com" className="mt-6 inline-flex items-center gap-2 bg-blue-900 text-white px-6 py-3 rounded-lg font-serif font-semibold hover:bg-blue-800 transition">
                   Get in touch
                 </a>
               </motion.div>
@@ -355,10 +355,10 @@ export default function About() {
                     <a href="/contact" className="text-blue-900 hover:underline font-serif">Share feedback →</a>
                   </div>
                   <div>
-                    <a href="mailto:hello@bookverse.com" className="text-blue-900 hover:underline font-serif">hello@bookverse.com</a>
+                    <a href="mailto:brightonmatic4@gmail.com" className="text-blue-900 hover:underline font-serif">hello@bookverse.com</a>
                   </div>
                   <div>
-                    <a href="https://twitter.com/bookverse" target="_blank" rel="noopener noreferrer" className="text-blue-900 hover:underline font-serif">@bookverse</a>
+                    <a href="https://x.com/Newton549899" target="_blank" rel="noopener noreferrer" className="text-blue-900 hover:underline font-serif">@bookverse</a>
                   </div>
                 </div>
               </motion.div>
@@ -443,17 +443,17 @@ export default function About() {
                 <div className="font-semibold text-white mb-3">Support</div>
                 <ul className="space-y-2">
                   <li><a href="/contact" className="hover:text-white transition">Contact</a></li>
-                  <li><a href="mailto:hello@bookverse.com" className="hover:text-white transition">Email us</a></li>
+                  <li><a href="mailto:brightonmatic4@gmail.com" className="hover:text-white transition">Email us</a></li>
                   <li><a href="/privacy" className="hover:text-white transition">Privacy</a></li>
                 </ul>
               </div>
               <div>
                 <div className="font-semibold text-white mb-3">Connect</div>
                 <div className="flex gap-4">
-                  <a href="https://twitter.com/bookverse" target="_blank" rel="noopener noreferrer" className="hover:text-white transition" aria-label="Twitter">
+                  <a href="https://x.com/Newton549899" target="_blank" rel="noopener noreferrer" className="hover:text-white transition" aria-label="Twitter">
                     <Twitter size={18} />
                   </a>
-                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition" aria-label="LinkedIn">
+                  <a href="linkedin.com/in/brighton-matikiti-1a48b2365" target="_blank" rel="noopener noreferrer" className="hover:text-white transition" aria-label="LinkedIn">
                     <Linkedin size={18} />
                   </a>
                   <a href="mailto:hello@bookverse.com" className="hover:text-white transition" aria-label="Email">
