@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { loginUser, registerUser } from "../services/authService";
+import React, { useState } from "react";
 
 function Auth() {
   const [email, setEmail] = useState("");
@@ -7,24 +6,25 @@ function Auth() {
   const [role, setRole] = useState("student");
   const [message, setMessage] = useState("");
 
-  const handleSignup = async (e) => {
+  const handleSignup = (e) => {
     e.preventDefault();
-    try {
-      await registerUser({ email, password, role });
-      setMessage("✅ Signup successful, please login!");
-    } catch (error) {
-      setMessage("❌ " + (error.response?.data || "Signup failed"));
+    // Frontend-only: mock signup
+    if (email && password) {
+      localStorage.setItem("user", JSON.stringify({ email, password, role }));
+      setMessage("✅ Signup successful!");
+    } else {
+      setMessage("❌ Please fill all fields");
     }
   };
 
-  const handleLogin = async (e) => {
+  const handleLogin = (e) => {
     e.preventDefault();
-    try {
-      const user = await loginUser({ email, password });
-      localStorage.setItem("user", JSON.stringify(user));
+    // Frontend-only: mock login
+    if (email && password) {
+      localStorage.setItem("user", JSON.stringify({ email, role }));
       setMessage("✅ Logged in successfully!");
-    } catch (error) {
-      setMessage("❌ " + (error.response?.data || "Login failed"));
+    } else {
+      setMessage("❌ Invalid credentials");
     }
   };
 
@@ -49,8 +49,8 @@ function Auth() {
           <option value="admin">Admin</option>
         </select>
         <div>
-          <button type="submit">Login</button>
-          <button type="button" onClick={handleSignup}>Signup</button>
+          <button type="submit" aria-label="login">Login</button>
+          <button type="button" onClick={handleSignup} aria-label="signup">Signup</button>
         </div>
       </form>
       <p>{message}</p>

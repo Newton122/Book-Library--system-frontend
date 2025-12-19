@@ -1,6 +1,4 @@
 import { useEffect, useState } from "react";
-import { collection, getDocs, updateDoc, doc } from "firebase/firestore";
-import { db } from "../firebase";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Users, BookOpen, Settings, BarChart3 } from "lucide-react";
@@ -10,18 +8,20 @@ const AdminDashboard = () => {
   const [search, setSearch] = useState("");
 
   useEffect(() => {
+    // Backend removed — use local mock data for frontend-only mode
     const fetchUsers = async () => {
-      const snapshot = await getDocs(collection(db, "users"));
-      setUsers(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
+      setUsers([
+        { id: "1", email: "admin@example.com", role: "admin" },
+        { id: "2", email: "librarian@example.com", role: "librarian" },
+        { id: "3", email: "student@example.com", role: "student" },
+      ]);
     };
     fetchUsers();
   }, []);
 
   const updateRole = async (uid, newRole) => {
-    await updateDoc(doc(db, "users", uid), { role: newRole });
-    setUsers(users.map(user =>
-      user.id === uid ? { ...user, role: newRole } : user
-    ));
+    // Frontend-only: update local state only
+    setUsers(users.map(user => (user.id === uid ? { ...user, role: newRole } : user)));
   };
 
   const filteredUsers = users.filter(user =>

@@ -1,6 +1,8 @@
 import axios from "axios";
 
-const API_URL = "http://localhost:8080/api/auth";
+// Allow overriding the backend URL via Vite env `VITE_API_URL`.
+// Example: VITE_API_URL="http://localhost:3000/api/auth" npm run dev
+const API_URL = (import.meta?.env?.VITE_API_URL) || "http://localhost:8080/api/auth";
 
 // ✅ Login user
 export const loginUser = async (credentials) => {

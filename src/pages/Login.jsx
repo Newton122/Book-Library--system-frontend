@@ -1,7 +1,5 @@
-// src/pages/Login.jsx
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { loginUser } from "../services/authService"; // ✅ use your backend
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -9,21 +7,23 @@ export default function Login() {
   const [error, setError] = useState(null);
   const navigate = useNavigate();
 
-  const handleLogin = async (e) => {
+  const handleLogin = (e) => {
     e.preventDefault();
 
     try {
-      const user = await loginUser({ email, password });
-      console.log("✅ Login success:", user);
-
-      // Save logged in user in localStorage
-      localStorage.setItem("user", JSON.stringify(user));
+      // Frontend-only: mock login with localStorage
+      if (!email || !password) {
+        setError("Email and password required");
+        return;
+      }
+      const mockUser = { email, role: "student", id: Math.random() };
+      localStorage.setItem("user", JSON.stringify(mockUser));
 
       alert("✅ Login successful!");
-      navigate("/"); // go to homepage/dashboard
+      navigate("/");
     } catch (err) {
       console.error("Login error:", err);
-      setError("❌ Invalid email or password");
+      setError("❌ Login failed");
     }
   };
 

@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { useNavigate, NavLink } from "react-router-dom";
-import { getCurrentUser, logoutUser } from "../services/authService";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown, Bell, Sun, Moon } from "lucide-react";
 
@@ -12,15 +11,19 @@ export default function Navbar() {
   const [theme, setTheme] = useState("light");
 
   useEffect(() => {
-    const fetchUser = async () => {
-      const current = await getCurrentUser();
-      setUser(current);
-    };
-    fetchUser();
+    // Frontend-only: fetch user from localStorage
+    const raw = localStorage.getItem("user");
+    if (raw) {
+      try {
+        setUser(JSON.parse(raw));
+      } catch {
+        setUser(null);
+      }
+    }
   }, []);
 
-  const handleLogout = async () => {
-    await logoutUser(); 
+  const handleLogout = () => {
+    localStorage.removeItem("user");
     setUser(null);
     navigate("/login");
   };

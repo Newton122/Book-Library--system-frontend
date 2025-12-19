@@ -1,24 +1,27 @@
-// src/pages/Signup.jsx
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { registerUser } from "../services/authService"; // ✅ import your service
 
 export default function Signup() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState("student"); // default role
+  const [role, setRole] = useState("student");
   const [error, setError] = useState(null);
   const navigate = useNavigate();
 
-  const handleSignup = async (e) => {
+  const handleSignup = (e) => {
     e.preventDefault();
 
     try {
-      const response = await registerUser({ email, password, role });
-      console.log("✅ Signup response:", response);
+      // Frontend-only: mock signup with localStorage
+      if (!email || !password) {
+        setError("Email and password required");
+        return;
+      }
+      const mockUser = { email, role, id: Math.random() };
+      localStorage.setItem("user", JSON.stringify(mockUser));
 
-      alert("✅ Signup successful! You can now login.");
-      navigate("/login");
+      alert("✅ Signup successful!");
+      navigate("/");
     } catch (err) {
       console.error("Signup error:", err);
       setError("Signup failed. Please try again.");
